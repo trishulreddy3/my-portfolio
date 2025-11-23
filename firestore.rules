@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Messages collection - allow public access for contact form and admin panel
+    // Anyone can create messages (contact form)
+    // Anyone can read, update, delete (for admin panel - you can add authentication later)
+    match /messages/{messageId} {
+      allow read, write: if true;
+    }
+    
+    // FCM tokens collection - allow writes for saving tokens
+    // Allow anyone to create/update their token (needed for push notifications)
+    match /fcm_tokens/{userId} {
+      allow read, write: if true;
+    }
+  }
+}
+
